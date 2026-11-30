@@ -8,7 +8,7 @@
 # Also: greetd (login screen), udisks2 (drives), tesseract (copy text from the screen), wf-recorder and ffmpeg (recording).
 # Not packaged: the GTK portal backend (needs GTK).
 name        = "vesper"
-version     = "0.1.0_r58"
+version     = "0.1.0_r59"
 description = "Vesper desktop environment: Rust Wayland compositor with scrollable tiling"
 license     = "GPL-3.0-or-later"
 libc        = ["glibc"]
@@ -21,8 +21,8 @@ run   = ["libxkbcommon", "xkeyboard-config", "libinput", "seatd", "libdrm", "mes
          "networkmanager", "bluez", "linux-firmware-bluetooth", "linux-firmware-sof", "rtkit", "matugen", "brightnessctl", "power-profiles-daemon", "upower", "polkit", "foot", "greetd", "udisks2", "tesseract", "tesseract-data-eng", "wf-recorder", "libnotify", "ffmpeg"]
 
 [[source]]
-url    = "https://github.com/noxilith/SingularitySYS/releases/download/sources/vesper-070865288f2e3d141bdb9845bac59a0c37f062ac-vendored.tar.gz"
-sha256 = "7df45cff76d45ee6b73ae8463c017e664703aa303768118533720657e87b65ba"
+url    = "https://github.com/noxilith/SingularitySYS/releases/download/sources/vesper-4ed72ddd7dd8bba26a703cee4924271ffba0fab7-vendored.tar.gz"
+sha256 = "acd649b9fdc73f14ac1b16fede65eb41270914dc04f6ed91f97939529375c4dd"
 
 [build]
 compile = '''
