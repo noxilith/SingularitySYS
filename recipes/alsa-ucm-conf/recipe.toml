@@ -1,0 +1,25 @@
+# ALSA use-case manager profiles: which inputs and outputs of a sound card are which (internal microphone, speakers, headset jack).
+# Without them PipeWire/WirePlumber fall back to one generic "Stereo" profile, and on a laptop with a digital microphone
+# (Intel SOF, e.g. Lunar Lake: the "DMIC Raw" capture device) the microphone is not found: apps hear nothing.
+name        = "alsa-ucm-conf"
+version     = "1.2.14"
+description = "ALSA use-case manager configuration (sound card profiles)"
+license     = "BSD-3-Clause"
+libc        = ["glibc"]
+
+[depends]
+build = ["bash", "dash", "coreutils", "sed", "grep", "gawk", "findutils", "diffutils", "tar", "gzip", "xz", "bzip2", "which", "make", "binutils", "gcc", "glibc", "linux-headers"]
+
+[[source]]
+url    = "https://www.alsa-project.org/files/pub/lib/alsa-ucm-conf-1.2.14.tar.bz2"
+sha256 = "32e9809f592d92b978aa1032e35293c33b8d0f1ec475f937022c3ee9a3069c21"
+
+[build]
+configure = "true"
+compile   = "true"
+install   = '''
+mkdir -p "$DESTDIR/usr/share/alsa"
+cp -a ucm2 "$DESTDIR/usr/share/alsa/"
+test -e "$DESTDIR/usr/share/alsa/ucm2/ucm.conf"
+test -e "$DESTDIR/usr/share/alsa/ucm2/Intel/sof-hda-dsp/sof-hda-dsp.conf"
+'''
